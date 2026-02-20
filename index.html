@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body{
+        padding: 0%;
+        margin: 0%;
+        box-sizing: border-box;
+        background-color: rgb(0, 0, 83);
+        color: white;
+    }
+    .container{
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+    }
+    .top{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+    }
+    .right{
+        display: flex;
+        flex-direction: row;
+        gap: 25px;
+    }
+    .info{
+        width: 350px;
+    }
+    .buttons{
+        display: flex;
+        flex-direction: column;
+        gap:10px;
+    }
+    .center{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+    }
+    .box{
+        width: 150px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 5px;
+        border: 1px solid grey;
+        background-color: rgb(0, 0, 83);
+        padding-bottom: 16px;
+    }
+    .end{
+        display: flex;
+        flex-direction: row;
+        gap: 50px;
+        margin-top: 60px;
+        justify-content: center;
+    }
+    .planets{
+        cursor: pointer;
+    }
+    .top-section{
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 50px;
+    }
+    .pics{
+        flex: 1;        
+        display: flex;
+        justify-content: center;
+    }
+    .info{    
+        flex: 1;
+    }
+    .overview{
+        width: 250px;
+        height: 30px;
+        border: 1px solid grey;
+        background-color: rgb(0, 0, 83);
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    
+    .overview:hover{
+        background-color: rgb(109, 79, 218);
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="top">
+            <div class="left">
+                <h2>THE PLANETS</h2>
+            </div>
+            <div class="right">
+                <span class="planets">MERCURY</span>
+                <span class="planets">VENUS</span>
+                <span class="planets">EARTH</span>
+                <span class="planets">MARS</span>
+                <span class="planets">JUPITER</span>
+                <span class="planets">SATURN</span>
+                <span class="planets">URANUS</span>
+                <span class="planets">NEPTUNE</span>
+            </div>
+        </div>
+        <div class="center">
+            
+        </div>
+    </div>
+</body>
+<script>
+    const URL = "./do.json";
+    const button = document.querySelectorAll(".planets");
+    const center = document.querySelector(".center");
+    async function addNewPlanet(planetId){
+        const promise = await fetch("./do.json");
+        const data = await promise.json();
+        const planet = data[planetId];
+        
+        center.innerHTML = "";
+
+        const div = document.createElement("div");
+
+        div.innerHTML = `
+        <div class="top-section">
+        <div class="pics">
+               <img src="${planet.images.planet}"> 
+            </div>
+            <div class="info">
+                <h1>${planet.name.toUpperCase()}</h1>
+                <p>${planet.structure.content}</p>
+                <div class="buttons">
+                   <button class="overview">01 OVERVIEW</button>
+                   <button class="overview">02 OVERVIEW</button>
+                   <button class="overview">03 OVERVIEW</button> 
+                </div>
+        </div>
+        </div>
+
+        <div class="end">
+            <div class="box">
+                <p>Rotation Time</p>
+                <span>${planet.rotation}</span>
+            </div>
+            <div class="box">
+                <p>Revolution Time</p>
+                <span>${planet.revolution}</span>
+            </div>
+            <div class="box">
+                <p>Radius</p>
+                <span>${planet.radius}</span>
+            </div>
+            <div class="box">
+                <p>Temperature</p>
+                <span>${planet.temperature}</span>
+            </div>
+        </div>`;
+        center.appendChild(div);
+    }
+    for (let i = 0; i < button.length; i++){
+        button[i].addEventListener("click", function(){
+            const id = button[i].innerText.toLowerCase();
+            addNewPlanet(id);
+        });
+    }
+    addNewPlanet("mercury");
+</script>
+</html>
